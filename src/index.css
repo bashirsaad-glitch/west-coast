@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased overflow-x-hidden;
+  }
+
+  /* Custom slender scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-warmwhite dark:bg-espresso;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-coffee/30 dark:bg-caramel/20 rounded-full hover:bg-coffee/60 dark:hover:bg-caramel/40 transition-colors;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply bg-warmwhite/80 dark:bg-espresso/80 backdrop-blur-md border-b border-coffee/10 dark:border-cream/10;
+  }
+  .glass-card {
+    @apply bg-warmwhite/40 dark:bg-espresso/40 backdrop-blur-md border border-coffee/10 dark:border-cream/10 shadow-lg;
+  }
+  .glass-modal {
+    @apply bg-warmwhite/90 dark:bg-espresso/90 backdrop-blur-lg border border-coffee/10 dark:border-cream/10 shadow-2xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-coffee to-caramel-dark dark:from-cream dark:to-caramel;
+  }
+  .bg-gradient-coffee {
+    @apply bg-gradient-to-br from-coffee to-coffee-dark;
+  }
+}
+
+/* Custom Steam Animation Effects */
+.steam-path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawSteam 4s linear infinite;
+}
+
+@keyframes drawSteam {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
